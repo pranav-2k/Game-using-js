@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click the Box Game</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+      background: #f0f0f0;
+    }
+    #game {
+      position: relative;
+      width: 500px;
+      height: 400px;
+      background: #fff;
+      border: 2px solid #333;
+      overflow: hidden;
+    }
+    #box {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: crimson;
+      cursor: pointer;
+      display: none;
+    }
+    #scoreboard {
+      margin-bottom: 10px;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div id="scoreboard">Score: 0</div>
+    <div id="game">
+      <div id="box"></div>
+    </div>
+    <button id="startBtn">Start Game</button>
+  </div>
+
+  <script>
+    const game = document.getElementById("game");
+    const box = document.getElementById("box");
+    const scoreboard = document.getElementById("scoreboard");
+    const startBtn = document.getElementById("startBtn");
+
+    let score = 0;
+    let gameInterval;
+    let boxTimeout;
+
+    function randomPosition() {
+      const x = Math.floor(Math.random() * (game.clientWidth - box.clientWidth));
+      const y = Math.floor(Math.random() * (game.clientHeight - box.clientHeight));
+      box.style.left = x + "px";
+      box.style.top = y + "px";
+    }
+
+    function showBox() {
+      randomPosition();
+      box.style.display = "block";
+
+      // Hide box if not clicked in 1 second
+      boxTimeout = setTimeout(() => {
+        box.style.display = "none";
+      }, 1000);
+    }
+
+    box.addEventListener("click", () => {
+      score++;
+      scoreboard.textContent = "Score: " + score;
+      box.style.display = "none";
+      clearTimeout(boxTimeout);
+    });
+
+    startBtn.addEventListener("click", () => {
+      score = 0;
+      scoreboard.textContent = "Score: 0";
+      clearInterval(gameInterval);
+      gameInterval = setInterval(showBox, 1200); // show every 1.2s
+    });
+  </script>
+</body>
+</html>
